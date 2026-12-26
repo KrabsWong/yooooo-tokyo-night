@@ -1,0 +1,4 @@
+node_modules/
+*.vsix
+images/candidates/**
+.DS_Store

@@ -1,0 +1,73 @@
+{
+  "name": "yooooo-tokyo-night",
+  "displayName": "Yooooo Tokyo Night",
+  "description": "Tokyo Night Storm (dark) & Light (Daylight) themes with full multi-language semantic highlighting for Rust, Kotlin, TypeScript, Go, Python, and more.",
+  "icon": "images/icon.png",
+  "version": "0.1.2",
+  "publisher": "KrabsWong",
+  "author": {
+    "name": "KrabsWong"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KrabsWong/yooooo-tokyo-night.git"
+  },
+  "homepage": "https://github.com/KrabsWong/yooooo-tokyo-night#readme",
+  "bugs": {
+    "url": "https://github.com/KrabsWong/yooooo-tokyo-night/issues"
+  },
+  "galleryBanner": {
+    "color": "#1f2335",
+    "theme": "dark"
+  },
+  "keywords": [
+    "theme",
+    "color-theme",
+    "tokyo-night",
+    "tokyo-night-storm",
+    "tokyo-night-light",
+    "dark",
+    "light",
+    "semantic-highlighting",
+    "rust",
+    "kotlin",
+    "typescript",
+    "go",
+    "python"
+  ],
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Yooooo Tokyo Night Storm",
+        "uiTheme": "vs-dark",
+        "path": "./themes/yooooo-tokyo-night-storm-color-theme.json"
+      },
+      {
+        "label": "Yooooo Tokyo Night Light",
+        "uiTheme": "vs",
+        "path": "./themes/yooooo-tokyo-night-light-color-theme.json"
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "kotlin.enhanced.injection",
+        "path": "./syntaxes/kotlin-enhanced.tmLanguage.json",
+        "injectTo": [
+          "source.kotlin"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "package": "npx @vscode/vsce package",
+    "publish": "npx @vscode/vsce publish"
+  }
+}

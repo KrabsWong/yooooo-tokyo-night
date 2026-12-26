@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="0" x2="236" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#151824"/>
+      <stop offset="1" stop-color="#22263a"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128 118) scale(132)">
+      <stop offset="0" stop-color="#3d59a1" stop-opacity="0.3"/>
+      <stop offset="0.5" stop-color="#3d59a1" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#3d59a1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambientViolet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(74 66) scale(72)">
+      <stop offset="0" stop-color="#bb9af7" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#bb9af7" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="yClip">
+      <path d="M61.5 61.5 L64 56 L98.4 56 L128 85.6 L157.6 56 L192 56 L194.5 61.5 L143 113 L143 201 L138 206 L118 206 L113 201 L113 113 Z"/>
+    </clipPath>
+
+    <linearGradient id="leftRibbon" x1="62" y1="60" x2="150" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bb9af7"/>
+      <stop offset="0.55" stop-color="#9f9bf9"/>
+      <stop offset="1" stop-color="#7aa2f7"/>
+    </linearGradient>
+    <linearGradient id="rightRibbon" x1="194" y1="60" x2="102" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f7f8fc"/>
+      <stop offset="0.5" stop-color="#bfe0f7"/>
+      <stop offset="1" stop-color="#7dcfff"/>
+    </linearGradient>
+    <linearGradient id="stemRibbon" x1="128" y1="113" x2="128" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2ac3de"/>
+      <stop offset="0.55" stop-color="#2f8fd0"/>
+      <stop offset="1" stop-color="#3d59a1"/>
+    </linearGradient>
+    <linearGradient id="prismCore" x1="108" y1="86" x2="148" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#7dcfff" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <filter id="yGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="yShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- Obsidian-navy canvas with ambient glow -->
+  <rect width="256" height="256" fill="url(#bg)"/>
+  <rect width="256" height="256" fill="url(#ambient)"/>
+  <rect width="256" height="256" fill="url(#ambientViolet)"/>
+
+  <!-- Depth: soft glow + elevation shadow -->
+  <path d="M61.5 61.5 L64 56 L98.4 56 L128 85.6 L157.6 56 L192 56 L194.5 61.5 L143 113 L143 201 L138 206 L118 206 L113 201 L113 113 Z" fill="#3d59a1" opacity="0.45" filter="url(#yGlow)"/>
+  <path d="M61.5 61.5 L64 56 L98.4 56 L128 85.6 L157.6 56 L192 56 L194.5 61.5 L143 113 L143 201 L138 206 L118 206 L113 201 L113 113 Z" fill="#05070f" opacity="0.6" filter="url(#yShadow)" transform="translate(0 9)"/>
+
+  <!-- Geometric Y prism -->
+  <g clip-path="url(#yClip)">
+    <rect x="50" y="50" width="156" height="162" fill="#0e1120"/>
+
+    <!-- Left upper ribbon: Tokyo violet-blue -->
+    <path d="M56 56 L98.4 56 L166 123.6 L166 166 Z" fill="url(#leftRibbon)" opacity="0.94"/>
+    <!-- Right upper ribbon: Daylight porcelain-cyan -->
+    <path d="M200 56 L157.6 56 L90 123.6 L90 166 Z" fill="url(#rightRibbon)" opacity="0.9"/>
+    <!-- Lower vertical stem: electric cyan-cobalt -->
+    <rect x="113" y="113" width="30" height="93" fill="url(#stemRibbon)" opacity="0.9"/>
+
+    <!-- Central prism facet accent -->
+    <path d="M128 85.6 L149.2 106.8 L128 128 L106.8 106.8 Z" fill="url(#prismCore)"/>
+
+    <!-- Subtle depth seams where ribbons overlap -->
+    <g fill="none" stroke="#060810" stroke-opacity="0.26">
+      <line x1="113" y1="113.5" x2="143" y2="113.5" stroke-width="1.2"/>
+    </g>
+    <!-- Delicate specular glass edge highlights -->
+    <g fill="none" stroke="#ffffff" stroke-width="1">
+      <path d="M56 56 L98.4 56 L166 123.6 L166 166 Z" stroke-opacity="0.19"/>
+      <path d="M200 56 L157.6 56 L90 123.6 L90 166 Z" stroke-opacity="0.24"/>
+      <rect x="113.5" y="113.5" width="29" height="92" stroke-opacity="0.16"/>
+      <path d="M128 85.6 L149.2 106.8 L128 128 L106.8 106.8 Z" stroke-opacity="0.22"/>
+    </g>
+  </g>
+
+  <!-- Crisp outer silhouette rim -->
+  <path d="M61.5 61.5 L64 56 L98.4 56 L128 85.6 L157.6 56 L192 56 L194.5 61.5 L143 113 L143 201 L138 206 L118 206 L113 201 L113 113 Z" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.15" stroke-linejoin="miter"/>
+</svg>
